@@ -1,3 +1,4 @@
+const errorHandler = require("./middleware/errorHandler");
 const path = require("path");
 const express = require("express");
 const userRoutes = require("./routes/userRoutes");
@@ -19,7 +20,13 @@ app.post("/api/products", (req, res) => {
   console.log(req.body);
   res.json(req.body);
 });
+app.use((req, res, next) => {
+  const error = new Error("Page not found");
+  error.statusCode = 404;
+  next(error);
+});
 
+app.use(errorHandler);
 app.listen(4000, () => {
   console.log("Server is running on port 4000");
 });
