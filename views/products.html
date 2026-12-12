@@ -2,12 +2,30 @@
 <html>
   <head>
     <title>Products</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   </head>
   <body>
-    <form>
+    <form id="productForm">
       <label for="product">Product Name</label>
-      <input type="text" id="product" name="productName" />
+      <input type="text" id="product" name="productName" required />
       <button type="submit">Add Product</button>
     </form>
+
+    <script>
+      document
+        .getElementById("productForm")
+        .addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          const productName = document.getElementById("product").value;
+
+          const response = await axios.post("/api/products", {
+            productName,
+          });
+
+          console.log(response.data);
+          alert(response.data.productName + " added successfully");
+        });
+    </script>
   </body>
 </html>

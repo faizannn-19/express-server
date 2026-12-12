@@ -14,6 +14,12 @@ app.use("/cart", cartRoutes);
 app.get("/api/products", (req, res) => {
   res.sendFile(path.join(__dirname, "views", "products.html"));
 });
+
+app.post("/api/products", (req, res) => {
+  console.log(req.body);
+  res.json(req.body);
+});
+
 app.listen(4000, () => {
   console.log("Server is running on port 4000");
 });
