@@ -1,10 +1,9 @@
 const express = require("express");
 const router = express.Router();
+const controller = require("../controllers/productController");
 
-const productController = require("../controllers/productController");
-
-router.get("/", productController.getProducts);
-router.get("/:id", productController.getProductById);
-router.post("/", productController.addProduct);
+router.get("/", controller.getAllProducts);
+router.post("/", controller.addProduct);
+router.get("/:id", controller.getProductById);
 
 module.exports = router;
