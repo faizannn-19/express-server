@@ -1,4 +1,5 @@
 require("./config/db");
+const busBookingRoutes = require("./routes/busBookingRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const busRoutes = require("./routes/busRoutes");
 const errorHandler = require("./middleware/errorHandler");
@@ -24,6 +25,7 @@ app.post("/api/products", (req, res) => {
   res.json(req.body);
 });
 app.use("/students", studentRoutes);
+app.use("/", busBookingRoutes);
 app.use((req, res, next) => {
   const error = new Error("Page not found");
   error.statusCode = 404;
