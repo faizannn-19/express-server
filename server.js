@@ -1,3 +1,5 @@
+require("./config/db");
+
 const errorHandler = require("./middleware/errorHandler");
 const path = require("path");
 const express = require("express");
