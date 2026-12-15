@@ -1,5 +1,5 @@
 require("./config/db");
-
+const busRoutes = require("./routes/busRoutes");
 const errorHandler = require("./middleware/errorHandler");
 const path = require("path");
 const express = require("express");
@@ -10,7 +10,7 @@ const cartRoutes = require("./routes/cartRoutes");
 const app = express();
 
 app.use(express.json());
-
+app.use("/buses", busRoutes);
 app.use("/users", userRoutes);
 app.use("/products", productRoutes);
 app.use("/cart", cartRoutes);
