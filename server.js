@@ -12,6 +12,18 @@ const cartRoutes = require("./routes/cartRoutes");
 const app = express();
 
 app.use(express.json());
+const appointmentRoutes = require("./routes/appointmentRoutes");
+const AppointmentUser = require("./models/AppointmentUser");
+
+app.use("/appointments", appointmentRoutes);
+
+app.get("/appointment", (req, res) => {
+  res.sendFile(__dirname + "/views/appointment.html");
+});
+
+AppointmentUser.sync()
+  .then(() => console.log("Appointment table ready"))
+  .catch(console.error);
 app.use("/buses", busRoutes);
 app.use("/users", userRoutes);
 app.use("/products", productRoutes);

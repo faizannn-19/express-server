@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Booking Appointment</title>
+    <style>
+      body {
+        font-family: Arial;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+
+      input,
+      button {
+        padding: 10px;
+        margin: 5px;
+      }
+
+      input {
+        width: 90%;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      li {
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Booking Appointment App</h2>
+
+    <form id="form">
+      <input id="name" placeholder="Name" required />
+      <input id="email" type="email" placeholder="Email" required />
+      <input id="phone" type="tel" placeholder="Phone" required />
+
+      <button type="submit">Book Appointment</button>
+    </form>
+
+    <h3>Booked Users</h3>
+    <ul id="users"></ul>
+
+    <script>
+      const API = "/appointments";
+      const form = document.getElementById("form");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const user = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          phone: document.getElementById("phone").value,
+        };
+
+        const response = await fetch(API, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(user),
+        });
+
+        if (!response.ok) {
+          alert("Failed to add user");
+          return;
+        }
+
+        form.reset();
+        loadUsers();
+      });
+
+      async function loadUsers() {
+        const response = await fetch(API);
+        const users = await response.json();
+
+        const list = document.getElementById("users");
+        list.innerHTML = "";
+
+        users.forEach((user) => {
+          const li = document.createElement("li");
+
+          li.textContent = `${user.name} - ${user.email} - ${user.phone}`;
+
+          const button = document.createElement("button");
+          button.textContent = "Delete";
+
+          button.onclick = async () => {
+            const response = await fetch(`${API}/${user.id}`, {
+              method: "DELETE",
+            });
+
+            if (response.ok) {
+              loadUsers();
+            } else {
+              alert("Failed to delete user");
+            }
+          };
+
+          li.appendChild(button);
+          list.appendChild(li);
+        });
+      }
+
+      loadUsers();
+    </script>
+  </body>
+</html>
