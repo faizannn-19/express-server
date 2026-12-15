@@ -38,6 +38,11 @@ app.post("/api/products", (req, res) => {
 });
 app.use("/students", studentRoutes);
 app.use("/", busBookingRoutes);
+require("./models/associations");
+
+const postRoutes = require("./routes/postRoutes");
+
+app.use("/posts", postRoutes);
 app.use((req, res, next) => {
   const error = new Error("Page not found");
   error.statusCode = 404;

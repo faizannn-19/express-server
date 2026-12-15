@@ -1,3 +1,4 @@
+require("./models/associations");
 const sequelize = require("./config/sequelize");
 require("./models/Employee");
 
