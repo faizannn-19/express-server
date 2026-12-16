@@ -46,6 +46,13 @@ app.use("/posts", postRoutes);
 const bookingRoutes = require("./routes/bookingRoutes");
 
 app.use("/", bookingRoutes);
+const expenseRoutes = require("./routes/expenseRoutes");
+
+app.use("/expenses", expenseRoutes);
+app.get("/expense", (req, res) => {
+  res.sendFile(require("path").join(__dirname, "views", "expense.html"));
+});
+
 app.use((req, res, next) => {
   const error = new Error("Page not found");
   error.statusCode = 404;

@@ -1,0 +1,171 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Expense Tracker</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+      }
+
+      input,
+      select,
+      button {
+        padding: 10px;
+        margin: 5px;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      li {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Expense Tracker</h1>
+
+      <form id="expenseForm">
+        <input
+          type="number"
+          id="amount"
+          placeholder="Amount"
+          min="0.01"
+          step="0.01"
+          required
+        />
+
+        <input
+          type="text"
+          id="description"
+          placeholder="Description"
+          required
+        />
+
+        <select id="category">
+          <option>Food</option>
+          <option>Travel</option>
+          <option>Shopping</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+
+        <button type="submit" id="submitBtn">Add Expense</button>
+      </form>
+
+      <h2>Expenses</h2>
+      <ul id="expenseList"></ul>
+    </div>
+
+    <script>
+      const API = "/expenses";
+      const form = document.getElementById("expenseForm");
+      const amount = document.getElementById("amount");
+      const description = document.getElementById("description");
+      const category = document.getElementById("category");
+      const list = document.getElementById("expenseList");
+      const submitBtn = document.getElementById("submitBtn");
+
+      let editId = null;
+
+      async function request(url, options) {
+        const response = await fetch(url, options);
+
+        if (!response.ok) {
+          throw new Error("Request failed");
+        }
+
+        return response.json();
+      }
+
+      async function loadExpenses() {
+        try {
+          const expenses = await request(API);
+          list.innerHTML = "";
+
+          expenses.forEach((expense) => {
+            const li = document.createElement("li");
+
+            li.textContent = `₹${expense.amount} - ${expense.description} - ${expense.category}`;
+
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+            editBtn.onclick = () => editExpense(expense);
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+            deleteBtn.onclick = () => deleteExpense(expense.id);
+
+            li.append(editBtn, deleteBtn);
+            list.appendChild(li);
+          });
+        } catch (error) {
+          alert(error.message);
+        }
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const expense = {
+          amount: Number(amount.value),
+          description: description.value,
+          category: category.value,
+        };
+
+        try {
+          await request(editId !== null ? `${API}/${editId}` : API, {
+            method: editId !== null ? "PUT" : "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(expense),
+          });
+
+          editId = null;
+          submitBtn.textContent = "Add Expense";
+          form.reset();
+          loadExpenses();
+        } catch (error) {
+          alert(error.message);
+        }
+      });
+
+      async function deleteExpense(id) {
+        try {
+          await request(`${API}/${id}`, {
+            method: "DELETE",
+          });
+
+          loadExpenses();
+        } catch (error) {
+          alert(error.message);
+        }
+      }
+
+      function editExpense(expense) {
+        editId = expense.id;
+        amount.value = expense.amount;
+        description.value = expense.description;
+        category.value = expense.category;
+        submitBtn.textContent = "Update Expense";
+      }
+
+      loadExpenses();
+    </script>
+  </body>
+</html>
