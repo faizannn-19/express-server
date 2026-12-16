@@ -5,6 +5,8 @@ module.exports = sequelize.define(
   "Booking",
   {
     seatNumber: DataTypes.INTEGER,
+    userId: DataTypes.INTEGER,
+    busId: DataTypes.INTEGER,
   },
   {
     tableName: "bookings",

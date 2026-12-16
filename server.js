@@ -43,6 +43,9 @@ require("./models/associations");
 const postRoutes = require("./routes/postRoutes");
 
 app.use("/posts", postRoutes);
+const bookingRoutes = require("./routes/bookingRoutes");
+
+app.use("/", bookingRoutes);
 app.use((req, res, next) => {
   const error = new Error("Page not found");
   error.statusCode = 404;
